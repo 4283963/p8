@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: parking-server
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/parking_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.parking: DEBUG
+
+parking:
+  security:
+    hardware-api-key: "PARKING_HARDWARE_2024_SECURE_KEY"
+    hardware-header: "X-Hardware-Api-Key"
+    user-token-header: "X-User-Token"
